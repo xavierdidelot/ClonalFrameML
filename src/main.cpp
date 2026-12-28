@@ -1041,29 +1041,29 @@ vector<int> compute_compatibility(DNA &fa, marginal_tree &ctree, vector<bool> &a
 		char* allele1 = NULL;
 		int nallele1 = 0;
 		for(i=0;i<n;i++) {
-			if(fa[i][pos]!='N' && fa[i][pos]!='-' && fa[i][pos]!='X' && fa[i][pos]!='?') {
+			const char base = toupper(fa[i][pos]);
+			if(base!='N' && base!='-' && base!='X' && base!='?') {
 				// If not an N
 				if(allele0==NULL) {
-					allele0 = new char(fa[i][pos]);
+					allele0 = new char(base);
 					bip[i][pos] = 0;
 					++nallele0;
 				} else {
-					if(fa[i][pos]==*allele0) {
+					if(base==*allele0) {
 						bip[i][pos] = 0;
 						++nallele0;
 					} else {
 						if(allele1==NULL) {
-							allele1 = new char(fa[i][pos]);
+							allele1 = new char(base);
 							bip[i][pos] = 1;
 							++nallele1;
 						} else {
-							if(fa[i][pos]==*allele1) {
+							if(base==*allele1) {
 								bip[i][pos] = 1;
 								++nallele1;
 							} else {
 								bip[i][pos] = 2;
 								iscompat[pos] = 2;
-								break;
 							}
 						}
 					}
